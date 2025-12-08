@@ -27,17 +27,17 @@
                             "InputTemplate": "{\"containerOverrides\":[{\"name\":\"AppContainer\",\"environment\":[{\"name\":\"PARTITION_ID\",\"value\":<detail-partitionId>},{\"name\":\"RUN_ID\",\"value\":<detail-runId>}]}]}"
                         },
                         "EcsParameters": {
-                            "TaskDefinitionArn": "arn:aws:ecs:us-west-2:028371257489:task-definition/EcsEventBridgeStackTaskDefinition8CA09494:2",
+                            "TaskDefinitionArn": "arn:aws:ecs:us-west-2:01234567890:task-definition/EcsEventBridgeStackTaskDefinition8CA09494:2",
                             "TaskCount": 1,
                             "LaunchType": "FARGATE",
                             "NetworkConfiguration": {
                                 "awsvpcConfiguration": {
                                     "Subnets": [
-                                        "subnet-03fb1fe6795b1b254",
-                                        "subnet-04c72b6b3230ef7ff"
+                                        "subnet-example1",
+                                        "subnet-example2"
                                     ],
                                     "SecurityGroups": [
-                                        "sg-0187e90a4b0a815ac"
+                                        "sg-example"
                                     ],
                                     "AssignPublicIp": "DISABLED"
                                 }
