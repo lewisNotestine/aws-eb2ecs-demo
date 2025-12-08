@@ -1,0 +1,54 @@
+{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Description": "CloudFormation template for EventBridge Ruletrigger-ecs-task-rule",
+    "Resources": {
+        "Rule3d6ba512": {
+            "Type": "AWS::Events::Rule",
+            "Properties": {
+                "Name": "trigger-ecs-task-rule",
+                "EventPattern": "{\"detail\":{\"partitionId\":[{\"exists\":true}],\"runId\":[{\"exists\":true}]},\"source\":[\"custom.picklepipeline\"]}",
+                "State": "ENABLED",
+                "Description": "Triggers ECS task when custom event is received",
+                "EventBusName": "pickle-pipeline-event-bus",
+                "Targets": [
+                    {
+                        "Id": "Id2000911c-3140-4a77-b2b4-4d2c32a9e304",
+                        "Arn": {
+                            "Fn::Sub": "arn:${AWS::Partition}:ecs:${AWS::Region}:${AWS::AccountId}:cluster/picklepipeline"
+                        },
+                        "RoleArn": {
+                            "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/EcsEventBridgeStack-EventsRoleE25E4B25-JoqTXLEaA2Sq"
+                        },
+                        "InputTransformer": {
+                            "InputPathsMap": {
+                                "detail-partitionId": "$.detail.partitionId",
+                                "detail-runId": "$.detail.runId"
+                            },
+                            "InputTemplate": "{\"containerOverrides\":[{\"name\":\"AppContainer\",\"environment\":[{\"name\":\"PARTITION_ID\",\"value\":<detail-partitionId>},{\"name\":\"RUN_ID\",\"value\":<detail-runId>}]}]}"
+                        },
+                        "EcsParameters": {
+                            "TaskDefinitionArn": "arn:aws:ecs:us-west-2:028371257489:task-definition/EcsEventBridgeStackTaskDefinition8CA09494:2",
+                            "TaskCount": 1,
+                            "LaunchType": "FARGATE",
+                            "NetworkConfiguration": {
+                                "awsvpcConfiguration": {
+                                    "Subnets": [
+                                        "subnet-03fb1fe6795b1b254",
+                                        "subnet-04c72b6b3230ef7ff"
+                                    ],
+                                    "SecurityGroups": [
+                                        "sg-0187e90a4b0a815ac"
+                                    ],
+                                    "AssignPublicIp": "DISABLED"
+                                }
+                            },
+                            "EnableECSManagedTags": false,
+                            "EnableExecuteCommand": false
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "Parameters": {}
+}
